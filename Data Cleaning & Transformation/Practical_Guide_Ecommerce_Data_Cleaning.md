@@ -6,6 +6,22 @@ Download the ecommerce sample dataset from
 [Mock Data Faker](https://mockdatafaker.com/sample/sample-dirty-data-for-data-cleaning.html#cfg=eyJkb21haW4iOiJlY29tbWVyY2UiLCJuIjo4MDAwLCJzZWVkIjoiZGlydHktZGVtbyIsImFub21hbGllcyI6ZmFsc2UsInRyZW5kIjowLCJzZWFzb25hbGl0eSI6MSwibWVzc3kiOnRydWV9)
 and save it as `ecommerce_orders.csv` in the same folder as the notebook.
 
+## Data description
+
+| Column | Type | Description |
+|---|---|---|
+| `order_date` | date | Day the order was placed. |
+| `order_id` | integer | Order ID; lines in an order share it. |
+| `customer_id` / `customer` | int / text | The shopper. |
+| `segment` | text | RFM-style: Champion, Loyal, Regular, New, At-Risk. |
+| `channel` | text | Acquisition channel. |
+| `product` / `category` | text | SKU and department. |
+| `quantity` / `unit_price` | number | Units and list price. |
+| `discount_pct` | number | Promo or loyalty discount. |
+| `line_total` | number | `quantity x price x (1 - discount)`. |
+| `returned` | 0/1 | Whether the line was returned. |
+| `anomaly` | 0/1 | Present with labels on; flags fraud-like orders. |
+
 ## Load the dataset
 
 The first step is to read `ecommerce_orders.csv` into a pandas DataFrame. Open
